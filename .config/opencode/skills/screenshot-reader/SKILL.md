@@ -1,6 +1,6 @@
 ---
 name: screenshot-reader
-description: "Чтение и анализ скриншотов/изображений в офлайн-среде: импорт файла, просмотр через read (если поддерживается моделью) и OCR текста через tesseract (rus/eng), без облака."
+description: "Чтение и анализ скриншотов/изображений в офлайн-среде: импорт файла, просмотр через read (если поддерживается моделью) и OCR текста через tesseract (rus/eng), без облака. Используй, когда нужно прочитать текст или разобрать содержимое скриншота."
 ---
 
 # Чтение скриншотов и изображений
@@ -8,7 +8,7 @@ description: "Чтение и анализ скриншотов/изображе
 ## Возможности среды
 - Офлайн. Доступно: `tesseract` (OCR, языки `eng`, `rus`, `osd`) и Python `PIL`/Pillow для работы с изображениями.
 - Инструмент `read` поддерживает изображения (визуальный анализ моделью), если модель/среда поддерживает image-ввод. Для текста на скриншотах надёжный программный путь — OCR через `tesseract`.
-- Программного OCR через tesseract/pytesseract-обвязки сверх установленного нет, но `tesseract` CLI достаточно.
+- Дополнительно доступны (проверено 2026-11-24): `PIL` и `cv2` для предобработки (масштаб, контраст, обрезка, шум), `ocrmypdf` для PDF с текстовым слоем. Отдельной pytesseract-обвязки нет — `tesseract` CLI достаточно.
 
 ## 1) Получить скриншот/изображение
 
@@ -23,8 +23,8 @@ python3 "$A" file-list --path inbox
 ### С Android TV / устройства по ADB
 ```bash
 H=/root/workspace/homelab/homelab.py
-python3 $H tv screencap /root/workspace/inbox/tv.png
-# другое устройство: python3 $H adb --target <IP> screencap /root/workspace/inbox/device.png
+python3 $H tv screencap ~/inbox/tv.png
+# другое устройство: python3 $H adb --target <IP> screencap ~/inbox/device.png
 ```
 
 ### Поиск в workspace

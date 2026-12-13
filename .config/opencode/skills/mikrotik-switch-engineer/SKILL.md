@@ -1,6 +1,6 @@
 ---
 name: mikrotik-switch-engineer
-description: "Сетевой инженер MikroTik (RouterOS/SwitchOS/SwOS) и управляемых коммутаторов (в т.ч. Netcraze/прочие L2/L3): диагностика, VLAN, L2/L3, QoS, PoE, безопасность и аккуратные изменения по SSH/API/Winbox-подходам."
+description: "Сетевой инженер MikroTik (RouterOS/SwitchOS/SwOS) и управляемых коммутаторов (в т.ч. Netcraze/прочие L2/L3): диагностика, VLAN, L2/L3, QoS, PoE, безопасность и аккуратные изменения по SSH/API/Winbox-подходам. Используй при работе с MikroTik или управляемым коммутатором: VLAN, порты, PoE, QoS, диагностика."
 ---
 
 # MikroTik и управляемые коммутаторы (сетевой инженер)

@@ -1,6 +1,6 @@
 ---
 name: xray-openwrt
-description: "Xray (VLESS/Reality и др.) на OpenWrt как прозрачный прокси для YouTube/Facebook/Messenger: диагностика, проверка апстримов, безопасное переключение endpoint-ов, health-check и откат."
+description: "Xray (VLESS/Reality и др.) на OpenWrt как прозрачный прокси для YouTube/Facebook/Messenger: диагностика, проверка апстримов, безопасное переключение endpoint-ов, health-check и откат. Используй, когда Xray на роутере не работает или нужно переключить канал."
 ---
 
 # Xray на OpenWrt (прозрачный доступ к YouTube/Facebook/Messenger)

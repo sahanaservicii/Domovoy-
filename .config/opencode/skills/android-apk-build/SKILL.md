@@ -1,6 +1,6 @@
 ---
 name: android-apk-build
-description: "Сборка Android APK/AAB (debug/release, подписание, продакшен-чеклист) в локальной среде: JDK, Android SDK, Gradle/gradlew, офлайн-ограничения."
+description: "Сборка Android APK/AAB (debug/release, подписание, продакшен-чеклист) в локальной среде: JDK, Android SDK, Gradle/gradlew, офлайн-ограничения. Используй, когда нужно собрать, подписать или подготовить к выпуску APK/AAB."
 ---
 
 # Сборка Android APK (в т.ч. production)

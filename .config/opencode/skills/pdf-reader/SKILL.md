@@ -1,13 +1,13 @@
 ---
 name: pdf-reader
-description: "Чтение PDF в офлайн-среде: модель не принимает PDF-ввод через read, но доступны poppler (pdftotext/pdftoppm), tesseract (OCR) и Python-библиотеки (PyMuPDF/fitz, pypdf, pdfminer). Импорт, извлечение текста, рендер страниц и OCR сканов."
+description: "Чтение PDF в офлайн-среде: модель не принимает PDF-ввод через read, но доступны poppler (pdftotext/pdftoppm), tesseract (OCR) и Python-библиотеки (PyMuPDF/fitz, pypdf, pdfminer). Импорт, извлечение текста, рендер страниц и OCR сканов. Используй, когда нужно прочитать PDF, извлечь текст или распознать скан."
 ---
 
 # Чтение PDF-файлов (оффлайн)
 
 ## Важное ограничение
 - **Инструмент `read` не принимает PDF-ввод** для этой модели (`model does not support pdf input`). Не пытайся «открыть» PDF через `read` — используй локальные инструменты ниже.
-- Среда офлайн: новые пакеты из интернета не ставятся без отдельного разрешения. Сейчас установлены: `poppler-utils` (`pdftotext`, `pdftoppm`, `pdfinfo`, `pdfimages`), `tesseract-ocr` (+ `eng`, `rus`, `osd`), Python: `fitz` (PyMuPDF), `pypdf`, `pdfminer.six` (`pdfminer`), `PIL`.
+- Среда офлайн: новые пакеты из интернета не ставятся без отдельного разрешения. Сейчас установлены и проверены (2026-11-24): `poppler-utils` (`pdftotext`, `pdftoppm`, `pdfinfo`, `pdfimages`), `tesseract-ocr` (+ `eng`, `rus`, `osd`), `ocrmypdf`, `mutool`, `qpdf`; Python: `fitz` (PyMuPDF), `pypdf`, `pdfminer.six` (`pdfminer`), `PIL`, `cv2`.
 
 ## 1) Получить PDF в workspace
 ```bash
@@ -24,14 +24,13 @@ pdftotext -layout /path/file.pdf -             # текст в stdout (сохр�
 pdftotext /path/file.pdf /tmp/out.txt          # в файл
 
 # PyMuPDF (хорошо для сложных/быстрых случаев)
-python3 - <<'PY'
+python3 - /path/file.pdf <<'PY'
 import fitz, sys
 doc = fitz.open(sys.argv[1])
 for i,p in enumerate(doc,1):
     t = p.get_text().strip()
     if t: print(f"\n--- page {i} ---\n{t}")
 PY
- /path/file.pdf
 
 # Альтернативы: pypdf / pdfminer / простой stdlib-фолбэк
 python3 -c "from pypdf import PdfReader; r=PdfReader('/path/file.pdf'); print('\n'.join(p.extract_text() or '' for p in r.pages))"
@@ -48,10 +47,13 @@ pdftoppm -png -r 200 /path/file.pdf /tmp/pdfpages/page
 # OCR одной/всех страниц (rus+eng при смешанном тексте)
 tesseract /tmp/pdfpages/page-1.png stdout -l rus+eng
 for f in /tmp/pdfpages/page-*.png; do echo "--- $f ---"; tesseract "$f" stdout -l rus+eng; done
+
+# или сразу сделать PDF с текстовым слоем
+ocrmypdf -l rus+eng /path/file.pdf /path/file-ocr.pdf
 ```
 Через PyMuPDF (рендер):
 ```bash
-python3 - <<'PY'
+python3 - /path/file.pdf <<'PY'
 import fitz, sys
 doc = fitz.open(sys.argv[1])
 for i,p in enumerate(doc):
@@ -59,7 +61,6 @@ for i,p in enumerate(doc):
     pix.save(f"/tmp/pdfpages/page-{i+1}.png")
 print("saved", len(doc))
 PY
- /path/file.pdf
 ```
 Встроенные изображения: `pdfimages -list /path/file.pdf` / `pdfimages -png /path/file.pdf /tmp/img`.
 

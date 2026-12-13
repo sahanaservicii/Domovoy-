@@ -1,6 +1,6 @@
 ---
 name: android-device
-description: Interact with local Android device capabilities from inside OpenCode, including notifications, reminder alarms, toast messages, clipboard access, URL opening, device information, and workspace file bridge actions (list/share/save/pick/capture/events/backup).
+description: "Interact with local Android device capabilities in OpenCode: notifications, alarms, toast, clipboard, URL open, device info, and workspace file bridge (list/share/save/pick/capture/events/backup). Use when the user asks for a notification, reminder, clipboard, URL, or file action."
 ---
 
 # Device Actions

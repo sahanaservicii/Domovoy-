@@ -1,49 +1,58 @@
 ---
 name: openwrt-admin
-description: "Безопасное администрирование OpenWrt по SSH: uci, ubus, fw4/nft, dnsmasq, Wi-Fi, VLAN, WireGuard, диагностика и восстановление."
+description: "Безопасное администрирование OpenWrt по SSH: uci, ubus, fw4/nft, dnsmasq, Wi-Fi, VLAN, WireGuard, диагностика и восстановление. Используй, когда нужно настроить или продиагностировать OpenWrt по SSH."
 ---
 
 # OpenWrt без интернета
 
-Роутер: `192.168.1.1`, пользователь `root`, только SSH-ключ.
-Все команды — через `homelab.py router`:
+Работай только по локальному SSH через `homelab.py router`. Среда офлайн: `opkg update/install` недоступны — используй то, что уже стоит (`ubus`, `uci`, `fw4`/`nft`, `iwinfo`, `logread`, `dnsmasq`, `wg`).
+
+## Перед любым действием
 
 ```bash
 H=/root/workspace/homelab/homelab.py
+python3 $H doctor
+python3 $H inventory --json
+cat /root/workspace/homelab/homelab.json   # active_location, router.host
+```
+
+- Подтверди активную локацию и что `router.host` относится к ней. Не применять дачные команды к квартирному роутеру и наоборот.
+- Если SSH недоступен: не повторять вслепую. Зафиксировать факт из `doctor`, проверить локальный адрес хоста (10.x = вне LAN), питание/кабель/Wi-Fi, правильный IP/ключ. При полной потере — только failsafe по явной инструкции пользователю.
+
+## Рецепт 1: read-only диагностика (безопасный старт)
+
+```bash
 python3 $H router status
-python3 $H router exec "uci show network"
-python3 $H router uci network
+python3 $H router exec "ubus call system board"
+python3 $H router exec "ubus call system info"
+python3 $H router exec "ubus call network.interface.wan status"
+python3 $H router exec "ip -br a; ip r"
+python3 $H router exec "cat /tmp/dhcp.leases"
+python3 $H router exec "logread | tail -50"
+python3 $H router exec "df -h / /tmp; free -m"
+python3 $H router exec "fw4 print | head -80"
 ```
 
-`router exec` выполняет строку на роутере. Опасные команды требуют `--yes`.
+Если команда вернула `ОШИБКА:`/timeout — остановись, сообщи фактическую ошибку и не делай изменения.
 
-## Сначала факты
+## Рецепт 2: безопасное изменение через UCI
 
 ```bash
-ubus call system board
-ubus call system info
-ubus call network.interface.wan status
-ip -br a; ip r
-cat /tmp/dhcp.leases
-logread | tail -50
-dmesg | tail -30
-df -h / /tmp
-free -m
+python3 $H router backup   # перед изменением
+python3 $H router exec "uci show <config>"
+python3 $H router exec "cp /etc/config/<config> /root/<config>.bak-$(date +%s)"
+python3 $H router exec "uci set <config>.<section>.<opt>='value'"
+python3 $H router exec "uci changes <config>"
+python3 $H router exec "uci commit <config>"   # точечный коммит
+python3 $H router exec "/etc/init.d/<service> reload"
+python3 $H router exec "uci show <config> | grep <opt>"
+python3 $H router exec "logread | tail -30"
 ```
 
-## UCI: безопасный цикл
-
-```bash
-uci show <config>                 # 1. прочитать
-cp /etc/config/<config> /root/<config>.bak-$(date +%s)
-uci set <config>.<section>.<opt>='value'
-uci commit <config>               # 2. зафиксировать
-/etc/init.d/<service> reload      # 3. применить точечно
-uci show <config>                 # 4. проверить
-```
-
-Не делай `uci commit` без проверки diff. Не перезагружай роутер, если хватает
-reload. Перед правкой сети/firewall — `homelab.py router backup`.
+Правила:
+- Один конфиг/один сервис за шаг; после каждого шага проверка.
+- Не делать `reboot`, `sysupgrade`, `fw4 restart` без явного подтверждения пользователя и плана отката.
+- Перед сетью/firewall/VLAN/Wi-Fi — всегда бэкап и понимание, как откатить.
 
 ## Типовые задачи
 
@@ -51,46 +60,26 @@ reload. Перед правкой сети/firewall — `homelab.py router backu
   ```bash
   uci show dhcp
   uci add dhcp host
-  uci set dhcp.@host[-1].name='tv'
-  uci set dhcp.@host[-1].ip='192.168.1.139'
+  uci set dhcp.@host[-1].name='device'
+  uci set dhcp.@host[-1].ip='192.168.0.50'
   uci set dhcp.@host[-1].mac='AA:BB:CC:DD:EE:FF'
-  uci commit dhcp
-  /etc/init.d/dnsmasq restart
+  uci commit dhcp && /etc/init.d/dnsmasq restart
   ```
-- **DNS/dnsmasq**: `uci show dhcp`; локальные записи — `dhcp.@dnsmasq[0].address`,
-  upstream — `.server`. Проверка: `nslookup host 192.168.1.1`,
-  `logread -e dnsmasq | tail`.
-- **Wi-Fi**: `iwinfo`; `uci show wireless`; `wifi reload`; не меняй канал вслепую.
-  Для IoT — отдельный SSID/VLAN, WPA2/WPA3, без WPS.
-- **Firewall**: `fw4 print` (не `iptables-save`), `uci show firewall`.
-  Пробросы WAN — `firewall.@redirect`, правила — `firewall.@rule`.
-  Никаких UPnP/DMZ. После `fw4 reload` проверь SSH и LAN.
-- **WireGuard**: `uci show network | grep -i wg`, `wg show`; интерфейс обычно
-  `network.wg0`. Не публикуй приватные ключи.
-- **VLAN**: `uci show network` (device/bridge-vlan), `bridge vlan show`.
-  Ошибка в VLAN легко отрезает Wi-Fi — делай по шагам, с консолью под рукой.
-- **Маршруты/MTU**: `ip r`, `ip link`, `ping -c3 -s1472 1.1.1.1` (если ICMP
-  разрешён), `traceroute` может отсутствовать.
+- **DNS/dnsmasq**: `uci show dhcp | grep -E 'address|server|domain'`; проверка `nslookup host 192.168.0.1`, `logread -e dnsmasq | tail`.
+- **Wi-Fi**: `iwinfo`; `uci show wireless`; менять канал/мощность/SSID только по запросу, после бэкапа; `wifi reload`.
+- **Firewall**: `fw4 print`, `uci show firewall`; не открывать WAN, не включать UPnP/DMZ. Пробросы — только с подтверждением.
+- **WireGuard**: `uci show network | grep -i wg`, `wg show`; не печатать приватные ключи/PSK.
+- **VLAN/мосты**: `bridge vlan show`; ошибка легко отрезает доступ — менять по шагу, иметь план восстановления.
 
-## Диагностика
+## Откат и восстановление
 
-```bash
-logread -f                       # живой лог
-ubus list
-ubus call dhcp.leases
-cat /proc/net/nf_conntrack | head
-nft list ruleset | head -80
-iwinfo <iface> assoclist
-```
+- Точечный откат: `cp /root/<config>.bak-... /etc/config/<config> && uci commit <config> && /etc/init.d/<service> reload`.
+- Если потерялся SSH после изменения сети — не угадывать; использовать консоль/failsafe только с подтверждённой инструкцией.
+- После восстановления — `router status`, проверка WAN/LAN/DHCP/DNS.
 
-Если SSH не отвечает: проверить питание/LAN, IP, ключ, `dropbear`; при полной
-потере — failsafe (выключить питание, включить и быстро подключиться к
-`192.168.1.1` по Ethernet, `failsafe`). Не делай этого без инструкции
-пользователю.
+## Границы безопасности
 
-## Ограничения
-
-- `opkg update/install` не работают офлайн. Не предлагай их.
-- Не меняй root-пароль/ключи без явного запроса.
-- Не выводи PSK, ключи WireGuard, пароли.
-- Один шаг — одна проверка. После каждого изменения фиксируй результат.
+- Никаких `opkg update/install` из интернета (офлайн).
+- Не выводить/сохранять в отчёты PSK, пароли, ключи WireGuard, токены.
+- Не открывать порты наружу, не включать UPnP/DMZ.
+- Разрушительное (`reboot`, `sysupgrade`, сброс, удаление правил) — только с явным подтверждением.
