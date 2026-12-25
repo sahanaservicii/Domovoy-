@@ -1,0 +1,18 @@
+{
+  "id": "phone",
+  "name": "phone",
+  "fingerprint": "1a2fb0a2",
+  "os": "linux",
+  "location": "apartment",
+  "roles": [
+    "domovoy",
+    "opencode"
+  ],
+  "last_sync_utc": "2026-12-25T18:15:15Z",
+  "last_commit": "pending",
+  "counts": {
+    "skills": 26,
+    "agents": 14,
+    "claude_skills": 0
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "device_count": 1,
+  "device_count": 2,
   "devices": {
     "domovoy-server": {
       "counts": {
@@ -18,8 +18,26 @@
         "domovoy",
         "opencode"
       ]
+    },
+    "phone": {
+      "counts": {
+        "agents": 14,
+        "claude_skills": 0,
+        "skills": 26
+      },
+      "fingerprint": "1a2fb0a2",
+      "id": "phone",
+      "last_commit": "pending",
+      "last_sync_utc": "2026-12-25T18:15:15Z",
+      "location": "apartment",
+      "name": "phone",
+      "os": "linux",
+      "roles": [
+        "domovoy",
+        "opencode"
+      ]
     }
   },
   "schema": 1,
-  "updated_utc": "2026-12-25T17:04:01Z"
+  "updated_utc": "2026-12-25T18:15:15Z"
 }
