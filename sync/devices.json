@@ -1,5 +1,5 @@
 {
-  "device_count": 3,
+  "device_count": 1,
   "devices": {
     "domovoy-server": {
       "counts": {
@@ -13,42 +13,6 @@
       "last_sync_utc": "2026-12-25T17:04:01Z",
       "location": "dacha",
       "name": "domovoy-server",
-      "os": "linux",
-      "roles": [
-        "domovoy",
-        "opencode"
-      ]
-    },
-    "ha-dacha": {
-      "counts": {
-        "agents": 14,
-        "claude_skills": 0,
-        "skills": 26
-      },
-      "fingerprint": "1a2fb0a2",
-      "id": "ha-dacha",
-      "last_commit": "937dca7",
-      "last_sync_utc": "2026-12-25T18:15:36Z",
-      "location": "dacha",
-      "name": "ha-dacha",
-      "os": "linux",
-      "roles": [
-        "domovoy",
-        "opencode"
-      ]
-    },
-    "phone": {
-      "counts": {
-        "agents": 14,
-        "claude_skills": 0,
-        "skills": 26
-      },
-      "fingerprint": "1a2fb0a2",
-      "id": "phone",
-      "last_commit": "7c4eeed",
-      "last_sync_utc": "2026-12-25T18:15:15Z",
-      "location": "apartment",
-      "name": "phone",
       "os": "linux",
       "roles": [
         "domovoy",
