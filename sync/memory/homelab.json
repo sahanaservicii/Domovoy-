@@ -1,0 +1,928 @@
+{
+  "active_location": "dacha",
+  "network": "192.168.1.0/24",
+  "gateway": "192.168.1.1",
+  "location_note": "Квартира: подсети 192.168.0.0/24 и 192.168.1.0/24. Дача — отдельная третья сеть, её адрес пользователем не назван [НЕИЗВЕСТНО]. Хост sahanovschi.v6.rocks и аудит 19.11 (SSID RT-WIFI-47/RT-GUEST) относятся к даче. Одинаковое имя RT-WIFI-47 в квартире и на даче — разные сети, не путать.",
+  "butler": {
+    "weekly_plan": {
+      "note": "Со слов пользователя 2026-12-19: в квартире с понедельника по пятницу, на даче — с пятницы вечера до воскресенья вечера. Точные часы «вечера» не названы; границы 18:00 пт и 21:00 вс (Europe/Moscow) — предположение, поправить здесь.",
+      "weekday_location": "apartment",
+      "weekend_location": "dacha",
+      "weekend_from": {
+        "weekday": 4,
+        "hour": 18
+      },
+      "weekend_to": {
+        "weekday": 6,
+        "hour": 21
+      }
+    },
+    "guard": {
+      "enabled": true,
+      "decision_timeout_min": 15,
+      "notify": true,
+      "auto_approve_known_mac": true,
+      "auto_reject_unknown": true,
+      "scan_max_age_h": 1.0,
+      "note": "Охранник новых устройств (с 2026-12-19): неизвестный хост — заявка pending с объяснением и уведомлением пользователю; ждёт decision_timeout_min; тот же MAC, что в инвентаре — авто-одобрение и перенос IP; без ответа неизвестное в доверенные не вносится. Таймаут/порог скана правятся здесь."
+    }
+  },
+  "router": {
+    "host": "192.168.1.1",
+    "user": "root",
+    "port": 22,
+    "kind": "openwrt",
+    "identity": "~/.ssh/id_ed25519",
+    "note": "Дачный OpenWrt AX3600 (Rahmaninova-49), OpenWrt 25.12.5. Доступ по SSH через WireGuard/LAN: 192.168.1.1 (LAN) или 192.168.9.1 (wg0). WAN-порты 22/80/443/53 с 2026-12-25 закрыты правилами Block-WAN-* (REJECT), наружу остаётся WireGuard UDP 51820 и xray TCP 12345; alias sahanovschi.v6.rocks используется только как endpoint WireGuard.",
+    "alias": "sahanovschi.v6.rocks"
+  },
+  "home_assistant": {
+    "host": "192.168.1.156",
+    "url": "http://192.168.1.156:8123",
+    "kind": "home-assistant",
+    "enabled": true,
+    "note": "Home Assistant на даче: 2026-12-25 API running, 2026.12.3, ~647 сущностей, timezone Europe/Moscow. Два интерфейса: .156 (Wi-Fi, MAC 04:ea:56:4f:37:c9) и .147 (Ethernet, MAC 04:d4:c4:69:75:52) — один экземпляр. Доступ из LAN/WireGuard напрямую: 8123 (API/UI), SSH 22 (core_ssh). WAN-DNAT 18443 отключён 2026-12-25; раньше был src 91.79.32.179/32."
+  },
+  "android": [
+    {
+      "name": "tv-139",
+      "host": "192.168.1.139",
+      "port": 5555,
+      "kind": "android-tv",
+      "location": "dacha",
+      "mac": "bc:35:1e:4c:48:7e",
+      "note": "Xiaomi-TV (DHCP-имя xiaomi-tv-139, статическая резервация .139, MAC bc:35:1e:4c:48:7e); 2026-12-19 в сети не отвечает. Прежние .249/.139 — путаница: .249 теперь Keenetic Ultra, а ADT-3 переехал на .100 (запись tv)."
+    },
+    {
+      "name": "tv",
+      "host": "192.168.1.100",
+      "port": 5555,
+      "kind": "android-tv",
+      "location": "dacha",
+      "mac": "d6:cd:cd:fe:db:e9",
+      "note": "ADT-3 (Askey) Android TV с рандомизированным MAC d6:cd:cd:fe:db:e9: 12.12 был на .249 (mDNS ADT-3-249), 19.12 получил DHCP .100; Wi-Fi 5 ГГц (4.8 дн), 5555 ADB, 7000 AirPlay/211.3, 8008 AirReceiver/1.0.3.0, 8009 Cast. IP плавает из-за рандомизации MAC — закрепить в DHCP или отключить приватный MAC."
+    },
+    {
+      "name": "phone",
+      "host": "192.168.1.214",
+      "port": 5555,
+      "kind": "android-phone",
+      "location": "dacha",
+      "note": "POCO-X8-Pro-Max (этот рабочий хост): DHCP .214, MAC e2:d2:64:4b:9f:e3, TCP-портов нет. Ранее .104/.155 — устарело."
+    }
+  ],
+  "cameras": [
+    {
+      "name": "cam-10",
+      "host": "192.168.1.10",
+      "kind": "xm-camera",
+      "location": "dacha",
+      "note": "XM/XMEye: 80 Web Viewer, 554 RTSP, 8899 управление XM, 23000 медиа, 34567. Скан 2026-12-12."
+    },
+    {
+      "name": "cam-93",
+      "host": "192.168.1.93",
+      "kind": "xm-camera",
+      "location": "dacha",
+      "note": "XM: 80, 554, 8899, 34567. Скан 2026-12-12."
+    },
+    {
+      "name": "cam-135",
+      "host": "192.168.1.135",
+      "kind": "xm-camera",
+      "location": "dacha",
+      "note": "XM: 80, 554, 8899, 23000, 34567. Скан 2026-12-12."
+    },
+    {
+      "name": "cam-206",
+      "host": "192.168.1.206",
+      "kind": "xm-camera",
+      "location": "dacha",
+      "note": "XM: 80, 554, 8899, 34567. Скан 2026-12-12."
+    },
+    {
+      "name": "nvr-topsvision",
+      "host": "192.168.1.192",
+      "kind": "nvr",
+      "location": "dacha",
+      "mac": "c8:22:02:59:c6:0f",
+      "note": "Topsvision reg (APPWebs, RTSP Topsvision Server v2.1): 80, 554, 34567 (плюс 6668, 9527, 9530, 30100 по скану 12.12). MAC c8:22:02:59:c6:0f, DHCP-имя reg. 2026-12-19: адрес сменился .190→.192 (в .190 не отвечал); ранее был .191."
+    }
+  ],
+  "other": [
+    {
+      "name": "own-device-181",
+      "host": "192.168.1.181",
+      "mac": null,
+      "kind": "own-device",
+      "location": "dacha",
+      "note": "Подтверждено владельцем 2026-12-24: своё устройство, порт 8008 (характерен для ADT-3/AirReceiver). MAC не определён: в DHCP-арендах нет, ARP на роутере incomplete; IP может плавать из-за рандомизации MAC (как .100/.129/.230/.194). Внесено в инвентарь для снятия тревоги монитора."
+    },
+    {
+      "name": "own-device-182",
+      "host": "192.168.1.182",
+      "mac": null,
+      "kind": "own-device",
+      "location": "dacha",
+      "note": "По паттерну 19–24.12 тот же плавающий хост владельца: 2026-12-24 14:30:35 появился .182 (9000) вместо подтверждённого владельцем .181 (8008). MAC не определён. Внесён в инвентарь для снятия повторной тревоги; при следующем DHCP-переезде без закреплённого lease тревога может повториться."
+    },
+    {
+      "name": "ha-147",
+      "host": "192.168.1.147",
+      "mac": "04:d4:c4:69:75:52",
+      "kind": "home-assistant",
+      "location": "dacha",
+      "note": "Ethernet-интерфейс Home Assistant (тот же экземпляр, что .156): MAC 04:d4:c4:69:75:52, статическая резервация homeassistant → .147; после включения 2026-12-19 получил .147 (раньше был .155). Порты 111, 4357, 8123."
+    },
+    {
+      "name": "tv-220",
+      "host": "192.168.1.220",
+      "mac": "?",
+      "kind": "tv",
+      "location": "dacha",
+      "note": "SaluteTV, mDNS TV-MM0: AirPlay/GoogleCast/MaxHub. DHCP-имя SaluteTV; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "repeater-223",
+      "host": "192.168.1.223",
+      "mac": "80:3f:5d:30:99:4e",
+      "kind": "wifi-repeater",
+      "location": "dacha",
+      "note": "Wavlink WN570HA1B, 80 lighttpd, 443, 53 DNS; MAC 80:3f:5d:30:99:4e; порты 53, 80, 443; скан 2026-12-12"
+    },
+    {
+      "name": "desktop-229",
+      "host": "192.168.1.229",
+      "mac": "b4:b5:b6:ac:07:e5",
+      "kind": "pc",
+      "location": "dacha",
+      "note": "ПК DESKTOP-64SVESO, подтверждён владельцем 2026-12-12; IIS 10.0 на 80, SMB 139/445, MSMQ 1801/2103/2105/2107/2179, RPC 49668-49669, 7680 (Delivery Optimization); MAC b4:b5:b6:ac:07:e5; порты 80, 135, 139, 445, 1801, 2103, 2105, 2107, 2179, 7680, 49668, 49669; скан 2026-12-12"
+    },
+    {
+      "name": "desktop-237",
+      "host": "192.168.1.237",
+      "mac": "?",
+      "kind": "pc",
+      "location": "dacha",
+      "note": "Со слов владельца 2026-12-12 — компьютер; в сети 12.12 не обнаружен (выключен/вне сети), MAC неизвестен. Прежняя запись «yeelight-237» отменена."
+    },
+    {
+      "name": "light-118",
+      "host": "192.168.1.118",
+      "mac": "ec:4d:3e:37:40:8d",
+      "kind": "light",
+      "location": "dacha",
+      "note": "Yeelight (yeelink-light-colorb_miap408D); MAC ec:4d:3e:37:40:8d; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "light-234",
+      "host": "192.168.1.234",
+      "mac": "b4:60:ed:6a:c9:b5",
+      "kind": "light",
+      "location": "dacha",
+      "note": "Yeelight (yeelink-light-colorb_miapC9B5); MAC b4:60:ed:6a:c9:b5; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "midea-ac-136",
+      "host": "192.168.1.136",
+      "mac": "a0:99:21:89:e7:62",
+      "kind": "air-conditioner",
+      "location": "dacha",
+      "note": "Midea midea_e1_0523; MAC a0:99:21:89:e7:62; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "miwifi-175",
+      "host": "192.168.1.175",
+      "mac": "ce:d8:43:0a:0e:62",
+      "kind": "wifi-repeater",
+      "location": "dacha",
+      "note": "Xiaomi-репитер, DHCP-имя miwifi-175, статический lease; MAC ce:d8:43:0a:0e:62; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "honor-137",
+      "host": "192.168.1.137",
+      "mac": "6e:8d:a4:93:e3:19",
+      "kind": "android-phone",
+      "location": "dacha",
+      "note": "HONOR-X5c-Plus (рандомизированный MAC); MAC 6e:8d:a4:93:e3:19; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "realme-239",
+      "host": "192.168.1.239",
+      "mac": "be:59:d4:ce:ea:1c",
+      "kind": "android-phone",
+      "location": "dacha",
+      "note": "realme-10 (рандомизированный MAC); MAC be:59:d4:ce:ea:1c; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "ps5-124",
+      "host": "192.168.1.124",
+      "mac": "04:f7:78:2a:66:81",
+      "kind": "console",
+      "location": "dacha",
+      "note": "PlayStation 5 (подтверждено владельцем 2026-12-12); MAC 04:f7:78:2a:66:81; mDNS только _spotify-connect._tcp; TCP-портов нет (rest mode, Remote Play идёт по UDP). Жалоба: медленно скачиваются игры — см. reports/ps5-124-download-speed-20261212.md."
+    },
+    {
+      "name": "yandex-138",
+      "host": "192.168.1.138",
+      "mac": "60:3d:61:59:98:da",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Yandex IoT (_yandexio._tcp); MAC 60:3d:61:59:98:da; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-mcu-102",
+      "host": "192.168.1.102",
+      "mac": "bc:35:1e:8d:60:ea",
+      "kind": "iot-mcu",
+      "location": "dacha",
+      "note": "DHCP-имя lwip0 — ESP-подобный модуль; MAC bc:35:1e:8d:60:ea; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "tv-lease-139",
+      "host": "192.168.1.139",
+      "mac": "ce:d8:43:0a:0e:62",
+      "kind": "tv",
+      "location": "dacha",
+      "note": "Lease xiaomi-tv-139 (статическая .139), но MAC ce:d8:43:0a:0e:62 не совпадает с резервацией bc:35:1e:4c:48:7e; TCP-портов нет — требует уточнения; MAC ce:d8:43:0a:0e:62; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-110",
+      "host": "192.168.1.110",
+      "mac": "c8:8a:d8:e4:aa:fb",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC c8:8a:d8:e4:aa:fb; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-111",
+      "host": "192.168.1.111",
+      "mac": "bc:35:1e:4c:55:3d",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC bc:35:1e:4c:55:3d; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-117",
+      "host": "192.168.1.117",
+      "mac": "e2:6f:77:72:97:c8",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC e2:6f:77:72:97:c8; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-119",
+      "host": "192.168.1.119",
+      "mac": "50:8b:b9:0d:a6:f6",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 50:8b:b9:0d:a6:f6; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-123",
+      "host": "192.168.1.123",
+      "mac": "48:4e:07:64:57:51",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 48:4e:07:64:57:51; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-134",
+      "host": "192.168.1.134",
+      "mac": "b8:06:0d:7d:e9:57",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC b8:06:0d:7d:e9:57; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-140",
+      "host": "192.168.1.140",
+      "mac": "c0:f8:53:5d:fc:5d",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC c0:f8:53:5d:fc:5d; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-144",
+      "host": "192.168.1.144",
+      "mac": "d8:c8:0c:10:91:53",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC d8:c8:0c:10:91:53; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-148",
+      "host": "192.168.1.148",
+      "mac": "b8:06:0d:68:ef:3e",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC b8:06:0d:68:ef:3e; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-150",
+      "host": "192.168.1.150",
+      "mac": "4c:a9:19:d7:76:2f",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 4c:a9:19:d7:76:2f; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-153",
+      "host": "192.168.1.153",
+      "mac": "50:8b:b9:0a:30:4d",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 50:8b:b9:0a:30:4d; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-154",
+      "host": "192.168.1.154",
+      "mac": "b8:06:0d:68:ea:a3",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC b8:06:0d:68:ea:a3; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-172",
+      "host": "192.168.1.172",
+      "mac": "bc:35:1e:8d:5c:31",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC bc:35:1e:8d:5c:31; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-188",
+      "host": "192.168.1.188",
+      "mac": "4c:a9:19:12:58:28",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 4c:a9:19:12:58:28; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-191",
+      "host": "192.168.1.191",
+      "mac": "b8:06:0d:68:d4:4d",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC b8:06:0d:68:d4:4d; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-196",
+      "host": "192.168.1.196",
+      "mac": "c4:82:e1:d8:fc:4f",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC c4:82:e1:d8:fc:4f; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-213",
+      "host": "192.168.1.213",
+      "mac": "d8:c8:0c:cc:d9:1e",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC d8:c8:0c:cc:d9:1e; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-236",
+      "host": "192.168.1.236",
+      "mac": "84:7a:b6:e8:70:3c",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 84:7a:b6:e8:70:3c; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-242",
+      "host": "192.168.1.242",
+      "mac": "38:a5:c9:e8:73:89",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 38:a5:c9:e8:73:89; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "iot-248",
+      "host": "192.168.1.248",
+      "mac": "3c:0b:59:b7:e3:0e",
+      "kind": "iot",
+      "location": "dacha",
+      "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 3c:0b:59:b7:e3:0e; TCP-портов нет; скан 2026-12-12"
+    },
+    {
+      "name": "keenetic-ap",
+      "host": "192.168.1.2",
+      "mac": "50:ff:20:bc:88:52",
+      "kind": "wifi-ap",
+      "location": "dacha",
+      "note": "Keenetic Ultra (KeeneticOS 5.01.C.5.0-0), переводится в точку доступа сети дачи: LAN 192.168.1.2/24 (шлюз/DHCP 192.168.1.1 — OpenWrt), DHCP-сервер Keenetic выключен, NAT снят, SSID RT-WIFI-47 (WPA2/WPA3), гостевые сети погашены. Кабель — lan1 (Home/bridge). 2026-12-13: после снятия DHCP-клиента ISP прошивка зависла — линк lan1 up 1000 Мбит/с, но кадров нет (MAC не в FDB, ARP/ICMP/TCP молчат). Нужен цикл питания; дальше — `bash tools/apply_keenetic.sh` (сам ставит 192.168.1.2, save и проверки). Пароль admin — только в защищённой карточке."
+    }
+  ],
+  "locations": {
+    "apartment": {
+      "network": "192.168.0.0/24",
+      "gateway": "192.168.0.1",
+      "ssid_hint": "Wi-Fi в квартире по уточнению пользователя 2026-11-22: RT-WIFI-47 — Innbox (192.168.1.1), sahanovschi — dom.ru-роутер (IP/хост не известны). Оба SSID — со слов пользователя, эфир не измерен. Дачный аудит 19.11 тоже содержал RT-WIFI-47 и RT-GUEST — это другая сеть, не путать.",
+      "confirmed_devices": [
+        "192.168.0.1",
+        "192.168.0.12",
+        "192.168.0.17",
+        "192.168.1.1",
+        "192.168.1.17",
+        "192.168.1.27",
+        "192.168.1.201"
+      ],
+      "additional_networks": [
+        {
+          "network": "192.168.1.0/24",
+          "gateway": "192.168.1.1",
+          "note": "Вторая квартирная подсеть по уточнению пользователя 2026-11-22; шлюз Innbox G84 жив по TCP 53/80/443."
+        }
+      ],
+      "routers": [
+        {
+          "name": "apartment-innbox",
+          "host": "192.168.1.1",
+          "ssid": "RT-WIFI-47",
+          "note": "Innbox G84, жив по TCP 53/80/443; SSID — по словам пользователя, не по эфиру."
+        },
+        {
+          "name": "apartment-domru",
+          "host": "?",
+          "ssid": "sahanovschi",
+          "note": "dom.ru-роутер в квартире; IP/хост не установлены; SSID sahanovschi — по словам пользователя."
+        }
+      ],
+      "router": {
+        "host": "192.168.0.1",
+        "kind": "router-gateway",
+        "note": "Квартирный шлюз 192.168.0.1 продолжает не отвечать по TCP, SSH timeout. Wi-Fi в 192.168.1.0/24 раздают два роутера: Innbox 192.168.1.1 (SSID RT-WIFI-47) и dom.ru-роутер (SSID sahanovschi, его IP/хост не установлены). Хост sahanovschi.v6.rocks — дачный OpenWrt AX3600, к квартире не относится."
+      },
+      "home_assistant": {
+        "enabled": false,
+        "note": "Home Assistant относится к даче (отдельная сеть, адрес не назван). enabled=false — не настраивать и не проверять без отдельного подтверждения."
+      },
+      "android": [],
+      "cameras": [],
+      "other": [
+        {
+          "name": "apartment-gateway",
+          "host": "192.168.0.1",
+          "kind": "gateway",
+          "location": "apartment",
+          "note": "Шлюз/DNS квартирной сети 192.168.0.0/24. Подтверждён сканом 2026-11-21 (TCP 53,80,443)."
+        },
+        {
+          "name": "cast-bedroom-12",
+          "host": "192.168.0.12",
+          "kind": "tv",
+          "location": "apartment",
+          "note": "Квартира: ТВ Harper + Chromecast/Apollo Premium2K TV (Expressluck), friendlyName 'Спальня'; порты 8008/8009/8443 (из прежних данных). В скане 2026-11-21 не обнаружен (возможно выключен/спит)."
+        },
+        {
+          "name": "lg-webos-17",
+          "host": "192.168.0.17",
+          "kind": "tv",
+          "location": "apartment",
+          "note": "Квартира: LG webOS TV LJ480U, порты 3000/1645/1900, DLNA (из прежних данных). В скане 2026-11-21 не обнаружен (возможно выключен/спит)."
+        },
+        {
+          "name": "observed-192.168.1.27",
+          "host": "192.168.1.27",
+          "kind": "unknown",
+          "location": "apartment",
+          "note": "Ранее наблюдался 2026-11-21: TCP 53,80,443, веб Boa/0.93.15 → /admin/login.asp. По уточнению пользователя 2026-11-22 подсеть 192.168.1.0/24 квартирная; в скане 2026-11-22 не проявился — статус [ПРОВЕРИТЬ]."
+        },
+        {
+          "name": "apartment-innbox-gateway",
+          "host": "192.168.1.1",
+          "kind": "gateway",
+          "location": "apartment",
+          "note": "Квартирный роутер Innbox G84: TCP 53/80/443, Server Innbox_webserv, hostname InnboxG84. По уточнению пользователя 2026-11-22 раздаёт Wi-Fi RT-WIFI-47. SSID на веб-странице не найден."
+        },
+        {
+          "name": "audit-host-local",
+          "host": "192.168.1.17",
+          "kind": "host",
+          "location": "apartment",
+          "note": "Локальный адрес хоста проверки 2026-11-22: 192.168.1.17 (doctor: «Локальный адрес для 192.168.0.1: 192.168.1.17»)."
+        },
+        {
+          "name": "observed-192.168.1.201",
+          "host": "192.168.1.201",
+          "kind": "unknown",
+          "location": "apartment",
+          "note": "Квартирная подсеть. Обнаружен в скане 2026-11-22 только на TCP 9000; повтор — Timeout / No route to host. Что это — [ПРОВЕРИТЬ]."
+        },
+        {
+          "name": "apartment-domru-router",
+          "host": "?",
+          "kind": "router",
+          "location": "apartment",
+          "note": "Квартирный dom.ru-роутер с Wi-Fi SSID sahanovschi (по уточнению пользователя 2026-11-22). Его LAN-IP и хост не установлены [НЕИЗВЕСТНО]; это НЕ sahanovschi.v6.rocks — тот хост относится к даче."
+        }
+      ]
+    },
+    "dacha": {
+      "network": "192.168.1.0/24",
+      "gateway": "192.168.1.1",
+      "wireguard": {
+        "network": "192.168.9.0/24",
+        "router": "192.168.9.1",
+        "endpoint": "sahanovschi.v6.rocks:51820",
+        "note": "Проверено 2026-12-25: агент получает 192.168.9.2 (peer phone активен, handshake идёт), дачная LAN 192.168.1.0/24 доступна напрямую: роутер 192.168.1.1/192.168.9.1 (SSH/80/443), HA 192.168.1.156:8123 и SSH 22, DNS 192.168.1.1, ping до .2; doctor — все проверки OK. На роутере WAN 22/80/443/53 закрыты (Block-WAN-*), HA-DNAT 18443 отключён; наружу доступны только WireGuard UDP 51820 и xray TCP 12345. Peer phone2 192.168.9.3 по-прежнему без handshake."
+      },
+      "note": "Дача — отдельная третья сеть, адрес пользователем не назван [НЕИЗВЕСТНО]. Здесь OpenWrt AX3600 (sahanovschi.v6.rocks), Home Assistant, камеры/NVR и другие приборы. Исторический аудит 19.11 с SSID RT-WIFI-47/RT-GUEST — дачный; одноимённый RT-WIFI-47 у квартирного Innbox — другая сеть. Прежние адреса 192.168.1.x дачных устройств конфликтуют с квартирной подсетью и требуют уточнения.",
+      "router": {
+        "host": "192.168.1.1",
+        "user": "root",
+        "port": 22,
+        "kind": "openwrt",
+        "identity": "~/.ssh/id_ed25519",
+        "note": "Дачный OpenWrt AX3600 (Rahmaninova-49). С 2026-12-25 рабочий путь — через WireGuard: LAN 192.168.1.1 или wg0 192.168.9.1 (SSH-ключ ~/.ssh/id_ed25519). WAN SSH закрыт (Block-WAN-SSH); старый вход root@sahanovschi.v6.rocks:22 больше не работает.",
+        "alias": "sahanovschi.v6.rocks"
+      },
+      "home_assistant": {
+        "host": "192.168.1.156",
+        "url": "http://192.168.1.156:8123",
+        "kind": "home-assistant",
+        "enabled": true,
+        "note": "Home Assistant на даче: 2026-12-25 HA 2026.12.3 (Core), API running, 647 сущностей; интерфейсы .156 (Wi-Fi) и .147 (Ethernet) — один экземпляр. Доступ из WG/LAN напрямую: http://192.168.1.156:8123 и SSH 22 (core_ssh, ключ) без jump; WAN-DNAT 18443→.156:8123 отключён 2026-12-25. Развёрнут Дворецкий /config/butler (см. HA-BUTLER.md)."
+      },
+      "android": [
+        {
+          "name": "tv-139",
+          "host": "192.168.1.139",
+          "port": 5555,
+          "kind": "android-tv",
+          "mac": "bc:35:1e:4c:48:7e",
+          "note": "Xiaomi-TV (DHCP-имя xiaomi-tv-139, статическая резервация .139, MAC bc:35:1e:4c:48:7e); 2026-12-19 в сети не отвечает."
+        },
+        {
+          "name": "tv",
+          "host": "192.168.1.100",
+          "port": 5555,
+          "kind": "android-tv",
+          "mac": "d6:cd:cd:fe:db:e9",
+          "note": "ADT-3 (Askey) Android TV с рандомизированным MAC d6:cd:cd:fe:db:e9: 12.12 был на .249 (mDNS ADT-3-249), 19.12 получил DHCP .100; Wi-Fi 5 ГГц (4.8 дн), 5555 ADB, 7000 AirPlay/211.3, 8008 AirReceiver/1.0.3.0, 8009 Cast. IP плавает из-за рандомизации MAC."
+        },
+        {
+          "name": "phone",
+          "host": "192.168.1.214",
+          "port": 5555,
+          "kind": "android-phone",
+          "note": "POCO: 2026-12-09 .155 занят HA; последний известный .104, в сети не найден."
+        }
+      ],
+      "cameras": [
+        {
+          "name": "cam-10",
+          "host": "192.168.1.10",
+          "kind": "xm-camera",
+          "note": "XM/XMEye: 80 Web Viewer, 554 RTSP, 8899 управление XM, 23000 медиа, 34567. Скан 2026-12-12."
+        },
+        {
+          "name": "cam-93",
+          "host": "192.168.1.93",
+          "kind": "xm-camera",
+          "note": "XM: 80, 554, 8899, 34567. Скан 2026-12-12."
+        },
+        {
+          "name": "cam-135",
+          "host": "192.168.1.135",
+          "kind": "xm-camera",
+          "note": "XM: 80, 554, 8899, 23000, 34567. Скан 2026-12-12."
+        },
+        {
+          "name": "nvr-topsvision",
+          "host": "192.168.1.192",
+          "kind": "nvr",
+          "mac": "c8:22:02:59:c6:0f",
+          "note": "Topsvision reg (APPWebs, RTSP Topsvision Server v2.1): 80, 554, 34567 (плюс 6668, 9527, 9530, 30100 по скану 12.12). MAC c8:22:02:59:c6:0f, DHCP-имя reg. 2026-12-19: адрес сменился .190→.192 (в .190 не отвечал); ранее был .191."
+        },
+        {
+          "name": "cam-206",
+          "host": "192.168.1.206",
+          "kind": "xm-camera",
+          "note": "XM: 80, 554, 8899, 34567. Скан 2026-12-12."
+        }
+      ],
+      "other": [
+        {
+          "name": "ha-147",
+          "host": "192.168.1.147",
+          "mac": "04:d4:c4:69:75:52",
+          "kind": "home-assistant",
+          "location": "dacha",
+          "note": "Ethernet-интерфейс Home Assistant (тот же экземпляр, что .156): MAC 04:d4:c4:69:75:52, статическая резервация homeassistant → .147; после включения 2026-12-19 получил .147 (раньше был .155). Порты 111, 4357, 8123."
+        },
+        {
+          "name": "tv-220",
+          "host": "192.168.1.220",
+          "mac": "?",
+          "kind": "tv",
+          "location": "dacha",
+          "note": "SaluteTV, mDNS TV-MM0: AirPlay/GoogleCast/MaxHub. DHCP-имя SaluteTV; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "repeater-223",
+          "host": "192.168.1.223",
+          "mac": "80:3f:5d:30:99:4e",
+          "kind": "wifi-repeater",
+          "location": "dacha",
+          "note": "Wavlink WN570HA1B, 80 lighttpd, 443, 53 DNS; MAC 80:3f:5d:30:99:4e; порты 53, 80, 443; скан 2026-12-12"
+        },
+        {
+          "name": "desktop-229",
+          "host": "192.168.1.229",
+          "mac": "b4:b5:b6:ac:07:e5",
+          "kind": "pc",
+          "location": "dacha",
+          "note": "ПК DESKTOP-64SVESO, подтверждён владельцем 2026-12-12; IIS 10.0 на 80, SMB 139/445, MSMQ 1801/2103/2105/2107/2179, RPC 49668-49669, 7680 (Delivery Optimization); MAC b4:b5:b6:ac:07:e5; порты 80, 135, 139, 445, 1801, 2103, 2105, 2107, 2179, 7680, 49668, 49669; скан 2026-12-12"
+        },
+        {
+          "name": "desktop-237",
+          "host": "192.168.1.237",
+          "mac": "?",
+          "kind": "pc",
+          "location": "dacha",
+          "note": "Со слов владельца 2026-12-12 — компьютер; в сети 12.12 не обнаружен (выключен/вне сети), MAC неизвестен. Прежняя запись «yeelight-237» отменена."
+        },
+        {
+          "name": "light-118",
+          "host": "192.168.1.118",
+          "mac": "ec:4d:3e:37:40:8d",
+          "kind": "light",
+          "location": "dacha",
+          "note": "Yeelight (yeelink-light-colorb_miap408D); MAC ec:4d:3e:37:40:8d; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "light-234",
+          "host": "192.168.1.234",
+          "mac": "b4:60:ed:6a:c9:b5",
+          "kind": "light",
+          "location": "dacha",
+          "note": "Yeelight (yeelink-light-colorb_miapC9B5); MAC b4:60:ed:6a:c9:b5; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "midea-ac-136",
+          "host": "192.168.1.136",
+          "mac": "a0:99:21:89:e7:62",
+          "kind": "air-conditioner",
+          "location": "dacha",
+          "note": "Midea midea_e1_0523; MAC a0:99:21:89:e7:62; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "miwifi-175",
+          "host": "192.168.1.175",
+          "mac": "ce:d8:43:0a:0e:62",
+          "kind": "wifi-repeater",
+          "location": "dacha",
+          "note": "Xiaomi-репитер, DHCP-имя miwifi-175, статический lease; MAC ce:d8:43:0a:0e:62; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "honor-137",
+          "host": "192.168.1.137",
+          "mac": "6e:8d:a4:93:e3:19",
+          "kind": "android-phone",
+          "location": "dacha",
+          "note": "HONOR-X5c-Plus (рандомизированный MAC); MAC 6e:8d:a4:93:e3:19; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "realme-239",
+          "host": "192.168.1.239",
+          "mac": "be:59:d4:ce:ea:1c",
+          "kind": "android-phone",
+          "location": "dacha",
+          "note": "realme-10 (рандомизированный MAC); MAC be:59:d4:ce:ea:1c; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "ps5-124",
+          "host": "192.168.1.124",
+          "mac": "04:f7:78:2a:66:81",
+          "kind": "console",
+          "location": "dacha",
+          "note": "PlayStation 5 (подтверждено владельцем 2026-12-12); MAC 04:f7:78:2a:66:81; mDNS только _spotify-connect._tcp; TCP-портов нет (rest mode, Remote Play идёт по UDP). Жалоба: медленно скачиваются игры — см. reports/ps5-124-download-speed-20261212.md."
+        },
+        {
+          "name": "yandex-138",
+          "host": "192.168.1.138",
+          "mac": "60:3d:61:59:98:da",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Yandex IoT (_yandexio._tcp); MAC 60:3d:61:59:98:da; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-mcu-102",
+          "host": "192.168.1.102",
+          "mac": "bc:35:1e:8d:60:ea",
+          "kind": "iot-mcu",
+          "location": "dacha",
+          "note": "DHCP-имя lwip0 — ESP-подобный модуль; MAC bc:35:1e:8d:60:ea; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "tv-lease-139",
+          "host": "192.168.1.139",
+          "mac": "ce:d8:43:0a:0e:62",
+          "kind": "tv",
+          "location": "dacha",
+          "note": "Lease xiaomi-tv-139 (статическая .139), но MAC ce:d8:43:0a:0e:62 не совпадает с резервацией bc:35:1e:4c:48:7e; TCP-портов нет — требует уточнения; MAC ce:d8:43:0a:0e:62; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-110",
+          "host": "192.168.1.110",
+          "mac": "c8:8a:d8:e4:aa:fb",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC c8:8a:d8:e4:aa:fb; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-111",
+          "host": "192.168.1.111",
+          "mac": "bc:35:1e:4c:55:3d",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC bc:35:1e:4c:55:3d; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-117",
+          "host": "192.168.1.117",
+          "mac": "e2:6f:77:72:97:c8",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC e2:6f:77:72:97:c8; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-119",
+          "host": "192.168.1.119",
+          "mac": "50:8b:b9:0d:a6:f6",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 50:8b:b9:0d:a6:f6; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-123",
+          "host": "192.168.1.123",
+          "mac": "48:4e:07:64:57:51",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 48:4e:07:64:57:51; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-134",
+          "host": "192.168.1.134",
+          "mac": "b8:06:0d:7d:e9:57",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC b8:06:0d:7d:e9:57; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-140",
+          "host": "192.168.1.140",
+          "mac": "c0:f8:53:5d:fc:5d",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC c0:f8:53:5d:fc:5d; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-144",
+          "host": "192.168.1.144",
+          "mac": "d8:c8:0c:10:91:53",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC d8:c8:0c:10:91:53; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-148",
+          "host": "192.168.1.148",
+          "mac": "b8:06:0d:68:ef:3e",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC b8:06:0d:68:ef:3e; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-150",
+          "host": "192.168.1.150",
+          "mac": "4c:a9:19:d7:76:2f",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 4c:a9:19:d7:76:2f; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-153",
+          "host": "192.168.1.153",
+          "mac": "50:8b:b9:0a:30:4d",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 50:8b:b9:0a:30:4d; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-154",
+          "host": "192.168.1.154",
+          "mac": "b8:06:0d:68:ea:a3",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC b8:06:0d:68:ea:a3; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-172",
+          "host": "192.168.1.172",
+          "mac": "bc:35:1e:8d:5c:31",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC bc:35:1e:8d:5c:31; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-188",
+          "host": "192.168.1.188",
+          "mac": "4c:a9:19:12:58:28",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 4c:a9:19:12:58:28; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-191",
+          "host": "192.168.1.191",
+          "mac": "b8:06:0d:68:d4:4d",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC b8:06:0d:68:d4:4d; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-196",
+          "host": "192.168.1.196",
+          "mac": "c4:82:e1:d8:fc:4f",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC c4:82:e1:d8:fc:4f; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-213",
+          "host": "192.168.1.213",
+          "mac": "d8:c8:0c:cc:d9:1e",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC d8:c8:0c:cc:d9:1e; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-236",
+          "host": "192.168.1.236",
+          "mac": "84:7a:b6:e8:70:3c",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 84:7a:b6:e8:70:3c; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-242",
+          "host": "192.168.1.242",
+          "mac": "38:a5:c9:e8:73:89",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 38:a5:c9:e8:73:89; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "iot-248",
+          "host": "192.168.1.248",
+          "mac": "3c:0b:59:b7:e3:0e",
+          "kind": "iot",
+          "location": "dacha",
+          "note": "Опознание по MAC/DHCP; портов нет — IoT/умное устройство или телефон; MAC 3c:0b:59:b7:e3:0e; TCP-портов нет; скан 2026-12-12"
+        },
+        {
+          "name": "keenetic-ultra",
+          "host": "192.168.1.249",
+          "mac": "50:ff:20:bc:88:51",
+          "kind": "keentic-ap",
+          "location": "dacha",
+          "note": "Keenetic Ultra KN-1810, KeeneticOS 5.01.C.5.0-0 (title 5.1.5), режим точки доступа: DHCP-пул и NAT выключены, Home 192.168.1.249 по DHCP (статика .3 в конфиге), SSID RT-WIFI-47 (2,4 ГГц) / RT-WIFI-47-KEEN (5 ГГц), WPA2+WPA3, админка http/telnet только private. Проверено по telnet 2026-12-13 08:20 (uptime ~18 мин после цикла питания); веб-пароль — у владельца."
+        }
+      ],
+      "proxy": {
+        "kind": "xray-transparent",
+        "config": "/etc/xray/config.json",
+        "note": "Сохранено из прежней (дачной) конфигурации OpenWrt; актуальность для квартиры не подтверждена."
+      }
+    }
+  },
+  "meta": {
+    "corrected_at": "2026-12-05",
+    "reason": "Пользователь сообщил «мы на даче»; хост проверки в сети 192.168.1.0/24 (192.168.1.104), дачный шлюз 192.168.1.1 и OpenWrt AX3600 sahanovschi.v6.rocks доступны по SSH. active_location переключён на dacha: корневые network/gateway/router/home_assistant/android/cameras/other теперь описывают дачу, квартирные записи сохранены в locations.apartment (router/home_assistant/android/cameras/other). Уточнено по скану 2026-12-05: ТВ .132, NVR .191, репитер .223, хост проверки .104.",
+    "previous_active_location": "apartment",
+    "history": {
+      "corrected_at": "2026-11-22",
+      "reason": "Пользователь уточнил: SSID RT-WIFI-47/RT-GUEST из исторического аудита 19.11 и хост sahanovschi.v6.rocks находятся на даче (отдельная третья сеть, адрес не назван). В квартире остаются два роутера: Innbox (RT-WIFI-47) и dom.ru (sahanovschi, IP/хост не установлены). Квартирный dom.ru больше не отождествляется с дачным хостом."
+    },
+    "deep_scan_at": "2026-12-12"
+  },
+  "additional_networks": [
+    "192.168.1.0/24"
+  ],
+  "unconfirmed_devices": [
+    {
+      "name": "zte-v7-10-68-24-10",
+      "host": "10.68.24.10",
+      "mac": "dcdfd6ad6a240",
+      "model": "ZTE V7",
+      "firmware": "3.1.74",
+      "location": "unconfirmed",
+      "note": "Со слов пользователя 2026-11-27. Сеть 10.68.24.0/24 не входит в подтверждённые локации apartment (192.168.0.0/24, 192.168.1.0/24) и dacha (адрес не назван). Сетевые пробы и проверка доступности НЕ выполнялись по указанию пользователя; данные инструментами не подтверждены. MAC dcdfd6ad6a240 содержит 13 hex-символов (обычно 12) — записан как сообщён, требует уточнения. Не переносить в активный инвентарь без подтверждения локации/сети."
+    }
+  ]
+}

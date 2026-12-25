@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "fields": {
+    "lightThemeId": {
+      "updatedAt": 1794711145138,
+      "value": "openchamber-light"
+    },
+    "darkThemeId": {
+      "updatedAt": 1794711145138,
+      "value": "openchamber-dark"
+    },
+    "notifyOnSubtasks": {
+      "updatedAt": 1794711145138,
+      "value": true
+    },
+    "notifyOnCompletion": {
+      "updatedAt": 1794711145138,
+      "value": true
+    },
+    "notifyOnError": {
+      "updatedAt": 1794711145138,
+      "value": true
+    },
+    "notifyOnQuestion": {
+      "updatedAt": 1794711145138,
+      "value": true
+    },
+    "notificationTemplates": {
+      "updatedAt": 1797522094989,
+      "value": {
+        "completion": {
+          "title": "",
+          "message": ""
+        },
+        "error": {
+          "title": "",
+          "message": ""
+        },
+        "question": {
+          "title": "",
+          "message": ""
+        },
+        "subtask": {
+          "title": "",
+          "message": ""
+        },
+        "workDone": {
+          "title": "",
+          "message": ""
+        },
+        "waitingOnYou": {
+          "title": "",
+          "message": ""
+        }
+      }
+    },
+    "favoriteModels": {
+      "updatedAt": 1795542591540,
+      "value": [
+        {
+          "providerID": "opencode",
+          "modelID": "tidepool-alpha-free"
+        },
+        {
+          "providerID": "claude-code",
+          "modelID": "claude-opus-5-5"
+        },
+        {
+          "providerID": "opencode",
+          "modelID": "big-pickle"
+        }
+      ]
+    },
+    "recentModels": {
+      "updatedAt": 1797841516158,
+      "value": [
+        {
+          "providerID": "opencode",
+          "modelID": "deepseek-v4.1-flash-free"
+        },
+        {
+          "providerID": "opencode",
+          "modelID": "nemotron-3.5-lightning-free"
+        },
+        {
+          "providerID": "opencode",
+          "modelID": "nemotron-3.5-super-vl-free"
+        },
+        {
+          "providerID": "opencode",
+          "modelID": "subq-savant-1.4-free"
+        },
+        {
+          "providerID": "opencode",
+          "modelID": "big-pickle"
+        }
+      ]
+    },
+    "hiddenModels": {
+      "updatedAt": 1794713226908,
+      "value": []
+    },
+    "collapsedModelProviders": {
+      "updatedAt": 1794713226908,
+      "value": []
+    },
+    "recentAgents": {
+      "updatedAt": 1798197246656,
+      "value": [
+        "domovoy"
+      ]
+    },
+    "autoSaveEnabled": {
+      "updatedAt": 1794733478419,
+      "value": true
+    },
+    "codeBlockLineWrap": {
+      "updatedAt": 1797258651680,
+      "value": false
+    },
+    "recentEfforts": {
+      "updatedAt": 1798175809444,
+      "value": {
+        "claude-code/claude-opus-5-5": [
+          "max",
+          "default"
+        ],
+        "opencode/tidepool-alpha-free": [
+          "default",
+          "xhigh",
+          "minimal"
+        ],
+        "opencode/hy4-flash-free": [
+          "high",
+          "default"
+        ],
+        "google/gemini-4-neon": [
+          "default"
+        ],
+        "opencode/deepseek-v4.1-flash-free": [
+          "high",
+          "low",
+          "max",
+          "default"
+        ],
+        "opencode/subq-savant-1.4-free": [
+          "max",
+          "default"
+        ],
+        "opencode/nemotron-3.5-super-vl-free": [
+          "default"
+        ],
+        "local/qwen2.5-1.5b": [
+          "low",
+          "default"
+        ],
+        "opencode/muse-ember-1.1-free": [
+          "high",
+          "default"
+        ]
+      }
+    },
+    "notifyOnPullRequests": {
+      "updatedAt": 1796200914785,
+      "value": true
+    },
+    "customProviderIcons": {
+      "updatedAt": 1796200944183,
+      "value": {}
+    },
+    "favoriteAgents": {
+      "updatedAt": 1796200944183,
+      "value": []
+    },
+    "lastUsedEfforts": {
+      "updatedAt": 1798177066142,
+      "value": {
+        "opencode/big-pickle": null,
+        "google/gemini-4-neon": "low",
+        "opencode/hy4-flash-free": "high",
+        "opencode/tidepool-alpha-free": null,
+        "opencode/subq-savant-1.4-free": "max",
+        "local/qwen2.5-1.5b": "low",
+        "opencode/deepseek-v4.1-flash-free": "max",
+        "opencode/muse-ember-1.1-free": "high",
+        "opencode/flint-v1.1-free": null
+      }
+    },
+    "lastSelectedModel": {
+      "updatedAt": 1798213485638,
+      "value": "opencode/big-pickle"
+    },
+    "notifyOnWorkDone": {
+      "updatedAt": 1797522094989,
+      "value": false
+    },
+    "notifyOnWaitingOnYou": {
+      "updatedAt": 1797522094989,
+      "value": false
+    }
+  }
+}

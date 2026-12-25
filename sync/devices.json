@@ -1,0 +1,25 @@
+{
+  "device_count": 1,
+  "devices": {
+    "domovoy-server": {
+      "counts": {
+        "agents": 14,
+        "claude_skills": 0,
+        "skills": 26
+      },
+      "fingerprint": "1a2fb0a2",
+      "id": "domovoy-server",
+      "last_commit": "pending",
+      "last_sync_utc": "2026-12-25T17:00:58Z",
+      "location": "dacha",
+      "name": "domovoy-server",
+      "os": "linux",
+      "roles": [
+        "domovoy",
+        "opencode"
+      ]
+    }
+  },
+  "schema": 1,
+  "updated_utc": "2026-12-25T17:00:58Z"
+}

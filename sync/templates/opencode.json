@@ -1,0 +1,92 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "domovoy",
+  "provider": {
+    "local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local llama.cpp (offline)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1"
+      },
+      "models": {
+        "qwen2.5-1.5b": {
+          "name": "Qwen2.5 1.5B (local, offline)",
+          "options": {
+            "model": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+            "num_ctx": 32768
+          },
+          "limit": {
+            "context": 32768,
+            "output": 2048
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "filesystem": {
+      "type": "local",
+      "command": [
+        "mcp-server-filesystem",
+        "/root/workspace"
+      ],
+      "enabled": true
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": [
+        "mcp-server-sequential-thinking"
+      ],
+      "enabled": false
+    },
+    "servers": {
+      "everything": {
+        "type": "local",
+        "command": [
+          "mcp-server-everything"
+        ],
+        "disabled": false
+      },
+      "get-symbol-context": {
+        "type": "local",
+        "command": [
+          "python3",
+          "/root/workspace/tools/get-symbol-context/server.py",
+          "--index",
+          "/root/workspace/tools/get-symbol-context/index.db"
+        ],
+        "disabled": false
+      },
+      "github": {
+        "type": "local",
+        "command": [
+          "mcp-server-github"
+        ],
+        "disabled": false
+      },
+      "memory": {
+        "type": "local",
+        "command": [
+          "mcp-server-memory"
+        ],
+        "disabled": false
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "playwright-mcp",
+          "--headless",
+          "--no-sandbox",
+          "--browser",
+          "chromium",
+          "--config",
+          "/usr/share/opencode/playwright-mcp.json"
+        ],
+        "disabled": false
+      }
+    }
+  },
+  "plugins": [
+    "/root/workspace/homelab/opencode-fallback"
+  ]
+}
