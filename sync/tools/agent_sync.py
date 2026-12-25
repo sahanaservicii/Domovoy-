@@ -350,6 +350,19 @@ def read_devices(repo: Path) -> dict:
 
 def update_device_entry(repo: Path, ident: dict, summary: dict, commit: str) -> dict:
     data = read_devices(repo)
+    # Один физический хост = одна запись: одинаковый fingerprint с другим именем
+    # не должен создавать фантомное устройство в реестре.
+    old_id = ident["id"]
+    canonical = next(
+        (k for k, v in data["devices"].items() if k != old_id and v.get("fingerprint") == ident.get("fingerprint")),
+        old_id,
+    )
+    if canonical != old_id:
+        data["devices"].pop(old_id, None)
+        stale = repo / REPO_STATE / f"{old_id}.json"
+        if stale.exists():
+            stale.unlink()
+        ident["id"] = canonical
     roles = set(ident.get("roles", []))
     paths = detect_paths_for_roles(repo)
     if paths["opencode"]:
@@ -505,6 +518,7 @@ def do_push(repo: Path, paths: dict[str, Path], args, ident: dict) -> dict:
     }
     # Реестр обновляем до коммита, чтобы хэш коммита был в записи устройства.
     devices = update_device_entry(repo, ident, counts, "pending")
+    (paths["state"] / "device.json").write_text(json.dumps(ident, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     commit = commit_and_push(repo, f"sync: {ident['id']} ({ident['os']}) {utc_now()}")
     devices["devices"][ident["id"]]["last_commit"] = commit
     (repo / REPO_DEVICES).write_text(json.dumps(devices, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

@@ -56,6 +56,13 @@ python3 agent_sync.py pull --apply-templates        # применить шаб�
 Требуется: Python 3 и `git`, SSH-ключ с доступом к приватному `Domovoy-`.
 Секреты хранятся **только локально** на каждом устройстве, в репозиторий не попадают.
 
+⚠ **Каждый блок выполняется на своей ОС, по отдельности.** Блок PowerShell
+（`%`/`$env:`) нельзя вставлять в bash/Linux — там `$env:USERPROFILE`
+превращается в `:USERPROFILE` и создаётся лишний каталог. Одновременный запуск
+блоков «Android» и «Home Assistant» на одном хосте не создаёт фантомные записи
+в реестре (записи дедуплицируются по аппаратному отпечатку), но такие команды
+не настраивают реальные телефон/HA.
+
 ### Linux / Home Assistant (SSH в хост или контейнер аддона)
 
 ```bash
@@ -74,7 +81,7 @@ python3 /opt/domovoy-sync/sync/tools/agent_sync.py sync --device-name ha-dacha -
 `agent_sync.py` защищён блокировкой `.agent-sync.lock` и не трогает чужие
 незакоммиченные изменения.
 
-### Windows (Git for Windows + Python 3)
+### Windows (Git for Windows + Python 3) — только в PowerShell, не в bash
 
 ```powershell
 python --version; git --version
